@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Setup Counter for MetaMask</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; max-width: 800px; margin: 0 auto; }
+        .button { background: #9945ff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 10px 0; }
+        .success { background: #d4edda; color: #155724; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        .info { background: #d1ecf1; color: #0c5460; padding: 10px; border-radius: 5px; margin: 10px 0; }
+        pre { background: #f8f9fa; padding: 10px; border-radius: 5px; overflow-x: auto; }
+    </style>
+</head>
+<body>
+    <h1>Setup Counter for MetaMask Wallet</h1>
+    
+    <div class="info">
+        <strong>Your MetaMask Wallet:</strong> BFksNwApDBh3FXrG8F6yQewYsaQwyiKXqQauD9XD2AgV<br>
+        <strong>Counter Account:</strong> BFebwBHizC49S889P8AzK696XBGVXbU9woDHyfrsBGEk<br>
+        <strong>Current Value:</strong> 5
+    </div>
+
+    <h2>Option 1: Automatic Setup</h2>
+    <button class="button" onclick="setupCounter()">🚀 Setup Counter Account</button>
+    <div id="result"></div>
+
+    <h2>Option 2: Manual Setup</h2>
+    <p>If the button doesn't work, you can manually run these commands in your browser console:</p>
+    
+    <h3>Step 1: Set the wallet key</h3>
+    <pre>const walletKey = 'counter_BFksNwApDBh3FXrG8F6yQewYsaQwyiKXqQauD9XD2AgV';</pre>
+    
+    <h3>Step 2: Set the counter data</h3>
+    <pre>const counterData = {
+  "publicKey": "BFebwBHizC49S889P8AzK696XBGVXbU9woDHyfrsBGEk",
+  "secretKey": [126,78,147,74,177,118,103,143,177,59,236,230,99,38,235,198,121,207,75,228,86,158,144,252,85,225,181,245,159,12,181,234,152,85,132,133,97,160,95,61,11,112,236,37,228,181,217,169,35,165,115,83,212,190,31,225,43,146,14,131,238,208,40,9]
+};</pre>
+    
+    <h3>Step 3: Save to localStorage</h3>
+    <pre>localStorage.setItem(walletKey, JSON.stringify(counterData));</pre>
+    
+    <h3>Step 4: Verify</h3>
+    <pre>console.log('Saved:', localStorage.getItem(walletKey));</pre>
+
+    <h2>Links</h2>
+    <ul>
+        <li><a href="https://solscan.io/account/BFebwBHizC49S889P8AzK696XBGVXbU9woDHyfrsBGEk?cluster=devnet" target="_blank">View Counter Account on Solscan</a></li>
+        <li><a href="https://solscan.io/account/BFksNwApDBh3FXrG8F6yQewYsaQwyiKXqQauD9XD2AgV?cluster=devnet" target="_blank">View Your Wallet on Solscan</a></li>
+        <li><a href="http://localhost:3000" target="_blank">Open Counter DApp</a></li>
+    </ul>
+
+    <script>
+        function setupCounter() {
+            try {
+                const walletKey = 'counter_BFksNwApDBh3FXrG8F6yQewYsaQwyiKXqQauD9XD2AgV';
+                const counterData = {
+                    "publicKey": "BFebwBHizC49S889P8AzK696XBGVXbU9woDHyfrsBGEk",
+                    "secretKey": [126,78,147,74,177,118,103,143,177,59,236,230,99,38,235,198,121,207,75,228,86,158,144,252,85,225,181,245,159,12,181,234,152,85,132,133,97,160,95,61,11,112,236,37,228,181,217,169,35,165,115,83,212,190,31,225,43,146,14,131,238,208,40,9]
+                };
+                
+                localStorage.setItem(walletKey, JSON.stringify(counterData));
+                
+                // Verify
+                const saved = localStorage.getItem(walletKey);
+                if (saved) {
+                    document.getElementById('result').innerHTML = `
+                        <div class="success">
+                            ✅ Counter account successfully saved!<br>
+                            <strong>Next steps:</strong><br>
+                            1. Go to <a href="http://localhost:3000" target="_blank">http://localhost:3000</a><br>
+                            2. Connect your MetaMask wallet<br>
+                            3. The counter should show value 5<br>
+                            4. Try incrementing/decrementing!
+                        </div>
+                    `;
+                } else {
+                    throw new Error('Failed to save to localStorage');
+                }
+            } catch (error) {
+                document.getElementById('result').innerHTML = `
+                    <div style="background: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px;">
+                        ❌ Error: ${error.message}<br>
+                        Please try the manual method below.
+                    </div>
+                `;
+            }
+        }
+    </script>
+</body>
+</html>

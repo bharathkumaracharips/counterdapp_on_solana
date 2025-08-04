@@ -1,0 +1,17 @@
+{
+  "name": "counter_dapp_solana",
+  "version": "1.0.0",
+  "description": "A simple counter application built with native Solana Rust (no Anchor) and Next.js frontend using @solana/web3.js.",
+  "main": "cli-test.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4",
+    "borsh": "^2.0.0"
+  }
+}
